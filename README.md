@@ -19,6 +19,7 @@ Docente: Gleiston Cicerón Guerrero Ulloa, PhD.
 | `FORM-PC-01/` | Comparación de modelos de proceso de requisitos en escenarios reales | `FORM-PC-01/main.tex` |
 | `GA-SUM-01/` | Práctica experimental 1: Ingeniería de Requisitos y Proceso de Requisitos aplicados al Sistema de gestión para un restaurante con IA | `GA-SUM-01/main.tex` |
 | `GA/TL-02/` | GA-TL-02: taller de entrevista estructurada y design thinking aplicados al PFC (formativa) | `GA/TL-02/main.tex` |
+| `formativas/FORM-SIM-01/` | FORM-SIM-01: simulación de priorización y negociación entre roles (formativa) | `formativas/FORM-SIM-01/main.tex` |
 
 Estructura de `FORM-PC-01/`:
 
@@ -70,6 +71,16 @@ Estructura de `GA/TL-02/` (integrantes: Arteaga Alava Danela Dayana, Chavarría 
 | `secciones/definicion-problema.tex` | Definición del problema | Anthony |
 | `secciones/ajustes.tex` | Ajustes al guion | Anthony |
 | `evidencias/MANIFIESTO.md` | Manifiesto del audio del ensayo (el audio no se publica) | Danela |
+
+Estructura de `formativas/FORM-SIM-01/` (integrantes: Arteaga Alava Danela Dayana, Chavarría Cuenca Tahiny Mel y Naranjo Alfonzo Anthony Alexander):
+
+| Archivo | Contenido | Responsable |
+|---|---|---|
+| `main.tex`, `referencias.bib` | Documento principal, unión de resultados y referencias | Danela |
+| `secciones/moscow.tex` | Diez requisitos con categorías acordadas y justificación | Tahiny |
+| `secciones/votacion.tex` | Votación ponderada: valor de negocio (40 %), riesgo técnico (30 %) y esfuerzo (30 %) | Anthony |
+| `secciones/conflictos.tex` | Posturas en conflicto, negociación y acuerdos alcanzados | Anthony, con aportes de todos |
+| `main.pdf` | Documento final compilado | Danela |
 
 ## Cómo compilar
 
@@ -128,3 +139,17 @@ pdflatex main.tex
 ```
 
 El resultado es `GA/TL-02/main.pdf`.
+
+### Compilar FORM-SIM-01
+
+Se usan el mismo compilador, el mismo orden de comandos y las mismas dependencias, desde la carpeta `formativas/FORM-SIM-01`:
+
+```bash
+cd formativas/FORM-SIM-01
+pdflatex main.tex
+biber main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+El resultado es `formativas/FORM-SIM-01/main.pdf`.

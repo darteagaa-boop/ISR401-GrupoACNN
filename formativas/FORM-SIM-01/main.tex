@@ -1,0 +1,67 @@
+\documentclass[conference,onecolumn]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{referencias.bib}
+\AtBeginDocument{\spanishplainpercent}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+
+\title{FORM-SIM-01: Simulación de priorización y negociación entre roles}
+\author{\IEEEauthorblockN{Arteaga Alava Danela Dayana, Chavarría Cuenca Tahiny Mel,\\
+Naranjo Alfonzo Anthony Alexander}
+\IEEEauthorblockA{Grupo ACNN · Carrera de Software\\
+Facultad de Ciencias de la Computación\\
+Universidad Técnica Estatal de Quevedo, Ecuador\\
+Ingeniería de Requerimientos -- ISR-401}}
+
+\begin{document}
+\maketitle
+
+\section*{Datos generales}
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}Y@{}}
+\toprule
+\textbf{Campo} & \textbf{Detalle}\\
+\midrule
+Asignatura & Ingeniería de Requerimientos (ISR-401) · 4.\textsuperscript{o} nivel · Paralelo B\\
+Actividad & FORM-SIM-01 · Simulación: priorización y negociación entre roles (formativa, sin calificación)\\
+Grupo & ACNN\\
+Integrantes & Arteaga Alava Danela Dayana, Chavarría Cuenca Tahiny Mel, Naranjo Alfonzo Anthony Alexander\\
+Docente & Gleiston Cicerón Guerrero Ulloa, PhD\\
+Sistema de práctica & Inscripciones universitarias (10 requisitos de las tarjetas del docente)\\
+Fecha de cierre & Sábado 28 de noviembre de 2026, 23:59\\
+Repositorio & \url{https://github.com/darteagaa-boop/ISR401-GrupoACNN}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tabla MoSCoW acordada}
+\input{secciones/moscow}
+
+\section{Votación ponderada}
+\input{secciones/votacion}
+
+\section{Conflictos surgidos y resueltos}
+\input{secciones/conflictos}
+
+\printbibliography[title={Referencias}]
+
+\end{document}
