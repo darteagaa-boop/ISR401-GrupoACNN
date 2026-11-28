@@ -80,6 +80,8 @@ Estructura de `formativas/FORM-SIM-01/` (integrantes: Arteaga Alava Danela Dayan
 | `secciones/moscow.tex` | Diez requisitos con categorías acordadas y justificación | Tahiny |
 | `secciones/votacion.tex` | Votación ponderada: valor de negocio (40 %), riesgo técnico (30 %) y esfuerzo (30 %) | Anthony |
 | `secciones/conflictos.tex` | Posturas en conflicto, negociación y acuerdos alcanzados | Anthony, con aportes de todos |
+| `secciones/anexo-posturas.tex` | Anexo con la introducción que une las posturas individuales previas a la negociación | Danela |
+| `secciones/postura-danela.tex` | Posturas de Danela como gerente y auditora (cada integrante agrega su archivo `postura-NOMBRE.tex`) | Danela |
 | `main.pdf` | Documento final compilado | Danela |
 
 ## Cómo compilar
