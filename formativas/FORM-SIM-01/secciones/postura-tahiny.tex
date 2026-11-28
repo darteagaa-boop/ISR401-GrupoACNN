@@ -1,0 +1,49 @@
+\textbf{Integrante:} Chavarría Cuenca Tahiny Mel. \textbf{Roles:} Desarrollador y estudiante.
+
+\subsection*{\textit{1. Postura como desarrollador}}
+
+\begin{table}[!ht]
+\centering
+\caption{Posturas de Tahiny como desarrollador}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\textbf{ID} & \textbf{Categoría} & \textbf{Postura y justificación}\\
+\midrule
+IU-01 & Must & Es el núcleo del sistema; sin el registro de inscripciones el resto de funciones no tiene sentido y toda la arquitectura se apoya en él.\\
+IU-02 & Must & Validar prerrequisitos es una regla de negocio central; conviene implementarla desde el inicio para no rehacer la lógica de inscripción.\\
+IU-03 & Must & El control de cupos exige manejar concurrencia desde el diseño; agregarlo después obligaría a reestructurar el módulo.\\
+IU-04 & Could & El retiro de materias es una extensión del flujo de inscripción y puede incorporarse en una versión posterior sin afectar el núcleo.\\
+IU-05 & Should & Generar el comprobante es sencillo una vez guardada la inscripción, pero no bloquea el funcionamiento básico.\\
+IU-06 & Won't & El envío de correos depende de un servicio externo; se puede dejar fuera de esta versión y retomarlo más adelante.\\
+IU-07 & Could & Las inscripciones manuales requieren formularios y permisos especiales; pueden desarrollarse cuando el flujo principal esté estable.\\
+IU-08 & Should & El registro de modificaciones es fácil de integrar si se diseña desde el inicio, aunque no forma parte del flujo esencial.\\
+IU-09 & Must & Soportar alta demanda condiciona la infraestructura y las pruebas de carga; debe definirse en el diseño y no corregirse tras fallos.\\
+IU-10 & Could & Los reportes solo consultan datos ya almacenados, por lo que pueden construirse al final sin afectar otras funciones.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{\textit{2. Postura como estudiante}}
+
+\begin{table}[!ht]
+\centering
+\caption{Posturas de Tahiny como estudiante}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\textbf{ID} & \textbf{Categoría} & \textbf{Postura y justificación}\\
+\midrule
+IU-01 & Must & Es la razón por la que usaría el sistema: poder inscribirme sin hacer trámites presenciales.\\
+IU-02 & Should & Me ayuda a evitar errores, aunque preferiría que me avise con claridad el motivo antes de bloquear mi inscripción.\\
+IU-03 & Must & Necesito tener la seguridad de que el cupo que obtengo queda garantizado y no lo ocupa otro estudiante.\\
+IU-04 & Must & Debo poder retirar una materia dentro del plazo si me equivoco o si cambia mi horario.\\
+IU-05 & Must & El comprobante es mi prueba de que quedé inscrito si surge algún reclamo.\\
+IU-06 & Should & Recibir un correo me da tranquilidad, aunque también podría verificar mi inscripción dentro del sistema.\\
+IU-07 & Could & Probablemente no lo usaría, pero es útil para estudiantes con casos especiales.\\
+IU-08 & Could & No afecta directamente mi uso del sistema; es más relevante para la administración.\\
+IU-09 & Must & Durante la inscripción todos entramos a la vez; si el sistema se cae, pierdo mi oportunidad de conseguir cupo.\\
+IU-10 & Won't & Los reportes son de uso administrativo y no me aportan en esta primera versión.\\
+\bottomrule
+\end{tabularx}
+\end{table}
