@@ -20,6 +20,8 @@ Docente: Gleiston Cicerón Guerrero Ulloa, PhD.
 | `GA-SUM-01/` | Práctica experimental 1: Ingeniería de Requisitos y Proceso de Requisitos aplicados al Sistema de gestión para un restaurante con IA | `GA-SUM-01/main.tex` |
 | `GA/TL-02/` | GA-TL-02: taller de entrevista estructurada y design thinking aplicados al PFC (formativa) | `GA/TL-02/main.tex` |
 | `formativas/FORM-SIM-01/` | FORM-SIM-01: simulación de priorización y negociación entre roles (formativa) | `formativas/FORM-SIM-01/main.tex` |
+| `formativas/FORM-TL-03/` | FORM-TL-03: taller de casos de uso del PFC en herramienta CASE (formativa) | `formativas/FORM-TL-03/main.tex` |
+| `GA-PE-02/` | GA-PE-02: práctica experimental de la Unidad II, elicitación y análisis de requisitos del PFC (sumativa) | `GA-PE-02/main.tex` |
 
 Estructura de `FORM-PC-01/`:
 
@@ -82,6 +84,38 @@ Estructura de `formativas/FORM-SIM-01/` (integrantes: Arteaga Alava Danela Dayan
 | `secciones/conflictos.tex` | Posturas en conflicto, negociación y acuerdos alcanzados | Anthony, con aportes de todos |
 | `secciones/anexo-posturas.tex` | Anexo con la introducción que une las posturas individuales previas a la negociación | Danela |
 | `secciones/postura-danela.tex` | Posturas de Danela como gerente y auditora (cada integrante agrega su archivo `postura-NOMBRE.tex`) | Danela |
+| `main.pdf` | Documento final compilado | Danela |
+
+Estructura de `formativas/FORM-TL-03/` (integrantes: Arteaga Alava Danela Dayana, Chavarría Cuenca Tahiny Mel y Naranjo Alfonzo Anthony Alexander):
+
+| Archivo | Contenido | Responsable |
+|---|---|---|
+| `main.tex`, `referencias.bib` | Documento principal, unión de secciones y referencias | Danela |
+| `secciones/fundamento.tex` | Fundamento de los casos de uso | Danela |
+| `secciones/actores-cu.tex` | Actores, límite del sistema y lista de casos de uso | Danela |
+| `secciones/diagrama.tex` | Diagrama general de casos de uso y justificación de las relaciones | Anthony |
+| `secciones/cu-01.tex`, `secciones/cu-02.tex` | Especificación de los casos de uso 1 y 2 | Tahiny |
+| `secciones/cu-03.tex` | Especificación del caso de uso 3 | Danela |
+| `secciones/historias.tex` | Historias de usuario equivalentes de 2 casos de uso | Danela |
+| `secciones/declaracion-ia.tex` | Declaración de uso de IA | Todos |
+| `modelo/` | Archivo editable del modelo en la herramienta CASE | Anthony |
+| `figuras/` | Diagrama exportado en PNG o SVG de alta resolución | Anthony |
+| `main.pdf` | Documento final compilado | Danela |
+
+Estructura de `GA-PE-02/` (integrantes: Arteaga Alava Danela Dayana, Chavarría Cuenca Tahiny Mel y Naranjo Alfonzo Anthony Alexander):
+
+| Archivo | Contenido | Responsable |
+|---|---|---|
+| `main.tex`, `referencias.bib` | Documento principal, unión de secciones y referencias | Danela |
+| `secciones/guion.tex` | Guion de la entrevista adaptado a la elicitación de requisitos | Anthony |
+| `secciones/entrevista.tex` | Transcripción o resumen estructurado de la entrevista | Anthony |
+| `secciones/tecnica-complementaria.tex` | Observación u otra técnica complementaria y sus resultados | Tahiny |
+| `secciones/requisitos.tex` | Al menos 20 requisitos candidatos con su clase y su fuente | Danela |
+| `secciones/partes-interesadas.tex` | Análisis de partes interesadas actualizado tras el campo | Tahiny |
+| `secciones/moscow.tex` | Priorización preliminar con MoSCoW justificada | Danela |
+| `secciones/conflictos.tex` | Conflictos entre requisitos y estrategia de resolución | Anthony |
+| `secciones/declaracion-ia.tex` | Declaración de uso de IA | Todos |
+| `evidencias/MANIFIESTO.md` | Manifiesto de las evidencias de campo (el consentimiento y el audio no se publican) | Anthony |
 | `main.pdf` | Documento final compilado | Danela |
 
 ## Cómo compilar
@@ -155,3 +189,31 @@ pdflatex main.tex
 ```
 
 El resultado es `formativas/FORM-SIM-01/main.pdf`.
+
+### Compilar FORM-TL-03
+
+Se usan el mismo compilador, el mismo orden de comandos y las mismas dependencias, desde la carpeta `formativas/FORM-TL-03`. El diagrama exportado está en `figuras/` y el archivo editable del modelo está en `modelo/`.
+
+```bash
+cd formativas/FORM-TL-03
+pdflatex main.tex
+biber main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+El resultado es `formativas/FORM-TL-03/main.pdf`.
+
+### Compilar GA-PE-02
+
+Se usan el mismo compilador, el mismo orden de comandos y las mismas dependencias, desde la carpeta `GA-PE-02`:
+
+```bash
+cd GA-PE-02
+pdflatex main.tex
+biber main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+El resultado es `GA-PE-02/main.pdf`.

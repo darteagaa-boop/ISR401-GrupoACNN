@@ -1,0 +1,80 @@
+\documentclass[conference,onecolumn]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{referencias.bib}
+\AtBeginDocument{\spanishplainpercent}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+
+\title{FORM-TL-03: Casos de uso del PFC en herramienta CASE}
+\author{\IEEEauthorblockN{Arteaga Alava Danela Dayana, Chavarría Cuenca Tahiny Mel,\\
+Naranjo Alfonzo Anthony Alexander}
+\IEEEauthorblockA{Grupo ACNN · Carrera de Software\\
+Facultad de Ciencias de la Computación\\
+Universidad Técnica Estatal de Quevedo, Ecuador\\
+Ingeniería de Requerimientos -- ISR-401}}
+
+\begin{document}
+\maketitle
+
+\section*{Datos generales}
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}Y@{}}
+\toprule
+\textbf{Campo} & \textbf{Detalle}\\
+\midrule
+Asignatura & Ingeniería de Requerimientos (ISR-401) · 4.\textsuperscript{o} nivel · Paralelo B\\
+Actividad & FORM-TL-03 · Taller: casos de uso del PFC en herramienta CASE (formativa, sin calificación). En el SGA: GA-TL-03\\
+Grupo & ACNN\\
+Integrantes & Arteaga Alava Danela Dayana, Chavarría Cuenca Tahiny Mel, Naranjo Alfonzo Anthony Alexander\\
+Docente & Gleiston Cicerón Guerrero Ulloa, PhD\\
+Sistema del PFC & Sistema de gestión para El Balcón Restaurant con IA\\
+Herramienta CASE & Por definir\\
+Fecha de cierre & Sábado 5 de diciembre de 2026, 23:59\\
+Repositorio & \url{https://github.com/darteagaa-boop/ISR401-GrupoACNN}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Fundamento}
+\input{secciones/fundamento}
+
+\section{Actores y límite del sistema}
+\input{secciones/actores-cu}
+
+\section{Diagrama de casos de uso}
+\input{secciones/diagrama}
+
+\section{Especificación de casos de uso}
+\input{secciones/cu-01}
+\input{secciones/cu-02}
+\input{secciones/cu-03}
+
+\section{Historias de usuario}
+\input{secciones/historias}
+
+% Declaración de uso de inteligencia artificial
+\input{secciones/declaracion-ia}
+
+% Se activa cuando alguna sección cite una referencia, para evitar una bibliografía vacía.
+% \printbibliography[title={Referencias}]
+
+\end{document}
