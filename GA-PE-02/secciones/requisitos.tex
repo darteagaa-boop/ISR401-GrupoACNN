@@ -1,2 +1,36 @@
 % Responsable: Arteaga Alava Danela Dayana · Ronda 2 y 4
-\textit{Sección en elaboración.}
+La Tabla~\ref{tab:requisitos-pe02} presenta los requisitos candidatos del sistema de gestión de El Balcón Restaurant con IA. Cada requisito tiene un identificador, un enunciado, una clase y la fuente de la que proviene. Los 15 primeros requisitos se tomaron de la tabla de requisitos de la práctica experimental 1 (GA-SUM-01), cuyas fuentes se indican con el rol que las aportó. Los demás requisitos surgen de la entrevista y de la técnica complementaria de esta práctica, y se indica la evidencia de cada uno.
+
+Los requisitos se clasifican en cuatro clases. RF corresponde a los requisitos funcionales y NRF a los de calidad. R corresponde a las restricciones y D a los requisitos de dominio, es decir, a los que provienen de normas o reglas del negocio. La guía de la práctica no define las clases R y D, por lo que este es el significado que adopta el grupo.
+
+Los valores numéricos de los requisitos son metas propuestas por el equipo en GA-SUM-01, y la entrevista sirve para validarlos con el restaurante.
+
+{\footnotesize
+\begin{longtable}{@{}L{0.08\textwidth}L{0.51\textwidth}>{\centering\arraybackslash}p{0.07\textwidth}L{0.26\textwidth}@{}}
+\caption{Requisitos candidatos de El Balcón Restaurant}\label{tab:requisitos-pe02}\\
+\toprule
+\textbf{ID} & \textbf{Enunciado} & \textbf{Clase} & \textbf{Fuente}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Enunciado} & \textbf{Clase} & \textbf{Fuente}\\
+\midrule
+\endhead
+RN-01 & Reducir el desperdicio de insumos de El Balcón mediante la predicción de demanda con IA, con la meta de disminuir las mermas en al menos 15 \% en seis meses de operación. & D & GA-SUM-01, tabla de requisitos. Fuente: Administración\\
+RS-01 & El personal de cocina necesita ver en una sola pantalla los pedidos pendientes ordenados por tiempo de espera. & RF & GA-SUM-01. Fuente: Cocina\\
+RU-01 & Como mesero, necesito registrar el pedido de una mesa desde una tablet en menos de un minuto para atender a más clientes en hora pico. & RF & GA-SUM-01. Fuente: Mesero\\
+RF-01 & Cuando el mesero confirme un pedido, el sistema deberá enviarlo a la pantalla de cocina en menos de 2 segundos. & RF & GA-SUM-01. Fuente: Cocina\\
+RF-02 & Mientras exista un historial de ventas de al menos 30 días, el sistema deberá generar el pronóstico semanal de demanda por plato. & RF & GA-SUM-01. Fuente: Administración\\
+RF-03 & Si el pago con tarjeta es rechazado, entonces el sistema deberá mantener la cuenta abierta y notificar al cajero. & RF & GA-SUM-01. Fuente: Caja\\
+RNF-01 & El 95 \% de las consultas de estado de pedidos deberá responder en menos de 2 segundos con 50 usuarios concurrentes. & NRF & GA-SUM-01. Fuente: Administración\\
+RNF-02 & El sistema deberá restringir el acceso a cada función según el rol del usuario (mesero, cocina, cajero, administrador) y exigir autenticación con contraseña. & NRF & GA-SUM-01. Fuente: Administración\\
+RNF-03 & El sistema deberá estar disponible al menos el 99,5 \% del horario de atención de El Balcón. & NRF & GA-SUM-01. Fuente: Administración\\
+RNF-04 & Un mesero nuevo deberá completar un pedido sin ayuda tras una capacitación de 30 minutos como máximo. & NRF & GA-SUM-01. Fuente: Mesero\\
+RNF-05 & El error porcentual medio absoluto (MAPE) del pronóstico de demanda deberá ser menor o igual a 20 \% sobre el conjunto de prueba. & NRF & GA-SUM-01. Fuente: Administración\\
+RI-01 & El sistema deberá imprimir las comandas en una impresora térmica de cocina conectada por red local o USB. & RF & GA-SUM-01. Fuente: Cocina\\
+RI-02 & El sistema deberá enviar los comprobantes electrónicos al servicio web del SRI y registrar la autorización recibida. & D & GA-SUM-01. Fuente: Administración\\
+RC-01 & El sistema deberá desarrollarse con herramientas de licencia libre y entregarse en funcionamiento al cierre del semestre académico. & R & GA-SUM-01. Fuente: Docente\\
+RCF-01 & El sistema deberá tratar los datos personales de los clientes conforme a la Ley Orgánica de Protección de Datos Personales, incluido el registro del consentimiento. & D & GA-SUM-01. Fuente: Normativa\\
+\bottomrule
+\end{longtable}
+}
