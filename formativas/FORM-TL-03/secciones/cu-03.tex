@@ -1,2 +1,41 @@
 % Responsable: Arteaga Alava Danela Dayana · Ronda 2
-\textit{Sección en elaboración.}
+\subsection{CU-03 Cobrar cuenta}
+
+{\footnotesize
+\begin{longtable}{@{}L{0.27\textwidth}L{0.65\textwidth}@{}}
+\caption{Especificación del caso de uso CU-03 Cobrar cuenta}\label{tab:cu-03}\\
+\toprule
+\textbf{Elemento} & \textbf{Descripción}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Elemento} & \textbf{Descripción}\\
+\midrule
+\endhead
+Nombre & CU-03 Cobrar cuenta\\
+Actor principal & Cajero\\
+Actor secundario & Servicio de Rentas Internas (SRI)\\
+Requisitos relacionados & RF-03, RI-02 y RNF-02 de GA-SUM-01\\
+Descripción & El cajero cierra la cuenta de una mesa al registrar el pago del cliente y el sistema emite el comprobante electrónico autorizado por el SRI.\\
+Precondiciones & 1. El cajero inició sesión con el rol de cajero.\newline
+2. La cuenta de la mesa tiene al menos un pedido confirmado.\\
+Disparador & El cliente solicita pagar su cuenta.\\
+Flujo principal & 1. El cajero selecciona la cuenta de la mesa.\newline
+2. El sistema muestra el detalle de la cuenta y el total a pagar.\newline
+3. El cajero elige la forma de pago efectivo o transferencia.\newline
+4. El cajero registra el pago.\newline
+5. El sistema confirma el pago y cierra la cuenta.\newline
+6. El sistema envía el comprobante electrónico al servicio web del SRI y registra la autorización recibida (CU-04).\newline
+7. El sistema muestra al cajero el comprobante autorizado.\\
+Flujo alternativo A1: pago por transferencia rechazado & En el paso 4, el pago por transferencia es rechazado (CU-07).\newline
+A1.1. El sistema mantiene la cuenta abierta.\newline
+A1.2. El sistema notifica el rechazo al cajero.\newline
+A1.3. El cajero elige otra forma de pago y el caso continúa en el paso 3.\\
+Excepción E1: el SRI no responde & En el paso 6, el servicio del SRI no responde.\newline
+E1.1. El sistema informa al cajero que el comprobante quedó pendiente de autorización.\newline
+E1.2. El cajero intenta una vez mas.\\
+Postcondiciones & Éxito: la cuenta queda cerrada, el pago registrado y el comprobante autorizado por el SRI.\newline
+Fallo (A1 sin un nuevo pago): la cuenta sigue abierta y no se registra ningún pago.\\
+\bottomrule
+\end{longtable}
+}

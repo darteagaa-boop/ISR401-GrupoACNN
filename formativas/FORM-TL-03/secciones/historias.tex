@@ -1,2 +1,20 @@
 % Responsable: Arteaga Alava Danela Dayana · Ronda 2
-\textit{Sección en elaboración.}
+Se redactan las historias equivalentes de 2 casos de uso. Los criterios de aceptación salen de los mismos requisitos.
+
+\subsection{HU-01 equivalente a CU-01 Registrar pedido}
+
+Como mesero, necesito registrar el pedido de una mesa desde una tablet en menos de un minuto para atender a más clientes en hora pico.
+
+\begin{enumerate}
+\item Dado que el mesero inició sesión, cuando selecciona una mesa, agrega los platos y confirma el pedido, entonces el sistema lo registra en menos de un minuto.
+\item Dado que el mesero confirmó el pedido, cuando el sistema lo registra, entonces lo envía a la pantalla de cocina en menos de 2 segundos.
+\end{enumerate}
+
+\subsection{HU-02 equivalente a CU-03 Cobrar cuenta}
+
+Como cajero, necesito que el sistema mantenga abierta la cuenta y me avise cuando un pago por transferencia sea rechazado, para no cerrar una cuenta que no se cobró.
+
+\begin{enumerate}
+\item Dado que el pago por transferencia fue rechazado, cuando el sistema recibe el rechazo, entonces mantiene la cuenta abierta y notifica al cajero.
+\item Dado que el pago fue aprobado, cuando se cierra la cuenta, entonces el sistema envía el comprobante electrónico al SRI y registra la autorización recibida.
+\end{enumerate}
