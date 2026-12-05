@@ -1,2 +1,34 @@
 % Responsable: Arteaga Alava Danela Dayana · Ronda 4
-\textit{Sección en elaboración.}
+La priorización preliminar clasifica los 15 requisitos candidatos con la técnica MoSCoW, que los divide en Must (M), Should (S), Could (C) y Won't (W) para esta versión~\cite{wiegers2013}. La categoría de cada requisito parte de la que se asignó en GA-SUM-01 y se justifica con el contenido del propio requisito.
+
+El resultado es de 10 requisitos Must, 4 Should, 1 Could y ningún Won't. La Tabla~\ref{tab:moscow-pe02} presenta la categoría y la justificación de cada requisito.
+
+{\footnotesize
+\begin{longtable}{@{}L{0.08\textwidth}L{0.36\textwidth}>{\centering\arraybackslash}p{0.09\textwidth}L{0.39\textwidth}@{}}
+\caption{Priorización preliminar con MoSCoW}\label{tab:moscow-pe02}\\
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{MoSCoW} & \textbf{Justificación}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{MoSCoW} & \textbf{Justificación}\\
+\midrule
+\endhead
+RN-01 & Reducir las mermas de insumos con la predicción de demanda & M & Es el objetivo del negocio que da sentido al sistema.\\
+RS-01 & Ver los pedidos pendientes en una sola pantalla de cocina & M & Sin una vista de los pedidos pendientes, la cocina no puede atenderlos en orden de espera.\\
+RU-01 & Registrar el pedido de una mesa en menos de un minuto & M & Es la función con la que el mesero opera en hora pico.\\
+RF-01 & Enviar el pedido confirmado a la pantalla de cocina en menos de 2 segundos & M & Sin el envío del pedido a cocina, El Balcón no puede operar.\\
+RF-02 & Generar el pronóstico semanal de demanda por plato & S & Aporta valor al negocio, pero el restaurante puede operar sin él mientras reúne el historial de 30 días que necesita.\\
+RF-03 & Mantener la cuenta abierta y notificar al cajero si el pago fue enviado & M & Evita cerrar una cuenta que no se cobró, sin antes revisar la transferencia.\\
+RNF-01 & Responder el 95 \% de las consultas de pedidos en menos de 2 segundos & M & Una consulta lenta retrasa la atención en hora pico.\\
+RNF-02 & Restringir el acceso a cada función según el rol & M & Cada usuario debe usar solo las funciones que le corresponden.\\
+RNF-03 & Disponibilidad de al menos el 99,5 \% del horario de atención & S & Mejora la confianza en el sistema, pero no impide la toma básica de pedidos.\\
+RNF-04 & Capacitación de 30 minutos para que un mesero nuevo complete un pedido & S & Facilita la incorporación del personal nuevo, pero no es indispensable en la primera versión.\\
+RNF-05 & MAPE del pronóstico menor o igual a 20 \% & S & Mide la calidad del pronóstico de la IA, cuyas sugerencias el personal decide si acepta.\\
+RI-01 & Imprimir las comandas en una impresora térmica & C & La pantalla de cocina ya cumple la función de mostrar las comandas.\\
+RI-02 & Enviar los comprobantes electrónicos al SRI & M & El SRI regula la emisión de comprobantes electrónicos de las ventas.\\
+RC-01 & Desarrollar con herramientas de licencia libre y entregar al cierre del semestre & M & Es una condición de la entrega académica del proyecto.\\
+RCF-01 & Tratar los datos personales conforme a la LOPDP & M & Es una obligación legal de conformidad con la Ley Orgánica de Protección de Datos Personales.\\
+\bottomrule
+\end{longtable}
+}
