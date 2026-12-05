@@ -1,2 +1,42 @@
 % Responsable: Arteaga Alava Danela Dayana · Ronda 2
-\textit{Sección en elaboración.}
+Los actores y los casos de uso de este taller se construyeron solo con los 15 requisitos de GA-SUM-01. El sistema es el de gestión de El Balcón Restaurant con IA. Los clientes no aparecen como actores porque ninguno de los 15 requisitos describe una función que ellos usen directamente.
+
+\subsection{Actores}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Actores del sistema}\label{tab:actores-cu}
+\begin{tabularx}{\textwidth}{@{}L{0.30\textwidth}L{0.24\textwidth}Y@{}}
+\toprule
+\textbf{Actor} & \textbf{Tipo} & \textbf{Qué hace con el sistema}\\
+\midrule
+Mesero & Principal & Registra los pedidos de las mesas\\
+Jefe de cocina & Principal & Ve y atiende los pedidos pendientes\\
+Cajero & Principal & Cobra las cuentas y recibe los avisos de pagos rechazados\\
+Propietario (administrador) & Principal & Consulta el pronóstico de demanda de los platos\\
+Servicio de Rentas Internas (SRI) & Secundario (sistema externo) & Autoriza los comprobantes electrónicos de las ventas\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Casos de uso}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Casos de uso del sistema}\label{tab:lista-cu}
+\begin{tabularx}{\textwidth}{@{}L{0.08\textwidth}L{0.22\textwidth}L{0.14\textwidth}L{0.17\textwidth}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Caso de uso} & \textbf{Actor} & \textbf{Requisitos de GA-SUM-01} & \textbf{Relación}\\
+\midrule
+CU-01 & Registrar pedido & Mesero & RU-01, RF-01 & Incluye CU-06\\
+CU-02 & Gestionar pedidos pendientes en cocina & Jefe de cocina & RS-01, RF-01 & Incluye CU-06\\
+CU-03 & Cobrar cuenta & Cajero & RF-03 & Incluye CU-04 y CU-06\\
+CU-04 & Emitir comprobante electrónico & SRI & RI-02 & Incluido por CU-03\\
+CU-05 & Consultar pronóstico de demanda & Propietario & RF-02, RNF-05 & Incluye CU-06\\
+CU-06 & Autenticarse & Todos los usuarios & RNF-02 & Incluido por CU-01, CU-02, CU-03 y CU-05\\
+CU-07 & Atender pago rechazado & Cajero & RF-03 & Extiende CU-03 cuando la transferencia es rechazada\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Justificación de las relaciones.} CU-06 se incluye porque el requisito RNF-02 exige autenticación y control por rol en toda función, así que ocurre siempre. CU-04 se incluye en CU-03 porque cada cobro debe generar su comprobante electrónico (RI-02). CU-07 extiende a CU-03 porque ocurre solo si el pago por transferencia es rechazado (RF-03).
