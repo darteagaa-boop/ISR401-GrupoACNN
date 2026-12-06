@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor Mesero
+actor "Jefe de cocina" as Cocina
+actor Cajero
+actor "Propietario\n(administrador)" as Propietario
+actor "Servicio de Rentas\nInternas (SRI)" as SRI
+
+rectangle "Sistema de gestión para El Balcón Restaurant con IA" {
+  usecase "CU-01\nRegistrar pedido" as CU01
+  usecase "CU-02\nGestionar pedidos\npendientes en cocina" as CU02
+  usecase "CU-03\nCobrar cuenta" as CU03
+  usecase "CU-04\nEmitir comprobante\nelectrónico" as CU04
+  usecase "CU-05\nConsultar pronóstico\nde demanda" as CU05
+  usecase "CU-06\nAutenticarse" as CU06
+  usecase "CU-07\nAtender pago rechazado" as CU07
+}
+
+Mesero -- CU01
+Cocina -- CU02
+Cajero -- CU03
+Cajero -- CU07
+Propietario -- CU05
+SRI -- CU04
+
+CU01 ..> CU06 : <<include>>
+CU02 ..> CU06 : <<include>>
+CU03 ..> CU06 : <<include>>
+CU05 ..> CU06 : <<include>>
+CU03 ..> CU04 : <<include>>
+CU07 ..> CU03 : <<extend>>
+@enduml
