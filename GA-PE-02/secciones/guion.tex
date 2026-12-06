@@ -1,2 +1,104 @@
 % Responsable: Naranjo Alfonzo Anthony Alexander · Ronda 2
-\textit{Sección en elaboración.}
+\subsubsection*{Guion de entrevista}
+
+\paragraph{Objetivo y entrevistado}
+La entrevista busca comprender cómo se atiende un pedido en El Balcón Restaurant, validar con el restaurante los requisitos candidatos que el grupo propuso en GA-SUM-01 y descubrir los requisitos que aún no se han identificado. Se trata de una entrevista semiestructurada, porque combina preguntas preparadas con repreguntas según las respuestas~\cite{pohl2025}.
+
+El entrevistado será \textbf{[por confirmar: nombre y rol de la persona, por ejemplo propietario o administrador]}. La entrevista la conduce Anthony Naranjo, quien conoce el negocio y facilita el contacto, mientras que Danela Arteaga y Tahiny Chavarría toman notas y verifican que se cubran todos los bloques. Se realizará el \textbf{[por confirmar: fecha, lugar o modalidad]}, con una duración prevista de 30 a 40 minutos.
+
+\paragraph{Criterios de formulación}
+Las preguntas son abiertas y no sugieren la respuesta. Para validar una meta numérica, primero se pregunta cómo funciona hoy el proceso y qué valor consideraría aceptable el entrevistado. Solo después se menciona el valor que propuso el grupo y se pregunta por qué sí o por qué no lo considera adecuado. De este modo, la respuesta no queda condicionada por la cifra del equipo.
+
+\paragraph{Preguntas}
+
+\noindent\textbf{Bloque A. Apertura y contexto}
+\begin{enumerate}
+  \item ¿Cuál es su rol en El Balcón y cuánto tiempo lleva trabajando en el restaurante?
+  \item ¿Cómo es un día de atención normal, y en qué horas hay más clientes?
+\end{enumerate}
+
+\noindent\textbf{Bloque B. Atención del pedido}
+\begin{enumerate}
+  \setcounter{enumi}{2}
+  \item Cuénteme paso a paso qué ocurre desde que un cliente se sienta hasta que se le entrega el plato. ¿Cómo se registra hoy el pedido?
+  \item En hora pico, ¿cuánto tiempo toma registrar el pedido de una mesa y qué lo hace más lento?
+  \item Cuando un cliente cambia o cancela un pedido, ¿quién lo autoriza y cómo se avisa a cocina y a caja?
+  \item ¿Qué problemas ha tenido con pedidos mal anotados, perdidos o repetidos?
+\end{enumerate}
+
+\noindent\textbf{Bloque C. Cocina}
+\begin{enumerate}
+  \setcounter{enumi}{6}
+  \item ¿Cómo recibe la cocina los pedidos y cómo decide cuál preparar primero?
+  \item ¿Qué tan rápido necesita la cocina recibir un pedido después de que el mesero lo confirma? ¿Qué pasa cuando se demora?
+  \item ¿Utilizan o utilizarían una impresora de comandas, una pantalla o ambas? ¿Qué equipos tienen disponibles hoy?
+\end{enumerate}
+
+\noindent\textbf{Bloque D. Caja y cobro}
+\begin{enumerate}
+  \setcounter{enumi}{9}
+  \item ¿Qué formas de pago aceptan hoy y cuáles son las más frecuentes?
+  \item ¿Qué ocurre cuando una transferencia no se confirma o un pago no se completa? ¿Cómo se avisa al cajero y qué pasa con la cuenta?
+  \item ¿Cómo emiten hoy los comprobantes de venta y qué dificultades tienen con el SRI?
+\end{enumerate}
+
+\noindent\textbf{Bloque E. Inventario y desperdicio}
+\begin{enumerate}
+  \setcounter{enumi}{12}
+  \item ¿Cómo deciden hoy cuántos insumos comprar y preparar cada semana?
+  \item ¿Cuánto producto se desperdicia en un mes normal y cómo se mide? ¿Qué reducción consideraría significativa y en qué plazo?
+  \item ¿Con cuántos días de ventas registradas cuenta el restaurante y en qué formato las guarda?
+\end{enumerate}
+
+\noindent\textbf{Bloque F. Uso del sistema, acceso y condiciones}
+\begin{enumerate}
+  \setcounter{enumi}{15}
+  \item ¿Quiénes usarían el sistema y qué debería poder hacer cada persona? ¿Hay funciones que no deberían estar al alcance de todos?
+  \item ¿Cuántas personas lo usarían al mismo tiempo en hora pico y qué espera de su rapidez?
+  \item Si el sistema dejara de funcionar durante el servicio, ¿cómo afectaría al restaurante y cuánto tiempo caído sería tolerable?
+  \item ¿Cuánto tiempo y qué capacitación tendría disponible el personal nuevo para aprender a usarlo? ¿Cómo es hoy su familiaridad con tablets y computadoras?
+  \item ¿Qué datos de los clientes guardan hoy, como nombre, cédula o correo, y cómo los protegen?
+\end{enumerate}
+
+\noindent\textbf{Bloque G. Cierre}
+\begin{enumerate}
+  \setcounter{enumi}{20}
+  \item ¿Hay algo importante sobre el funcionamiento del restaurante que no le hayamos preguntado?
+  \item ¿Qué sería lo más importante que el sistema debería resolver, y qué sería lo que más le preocupa de usarlo?
+  \item ¿Puede indicarnos a quién más del restaurante convendría consultar?
+\end{enumerate}
+
+\paragraph{Correspondencia entre preguntas y requisitos}
+La Tabla~\ref{tab:correspondencia-guion} muestra los requisitos candidatos de GA-SUM-01 que valida cada bloque de preguntas. Las preguntas 1 y 2 caracterizan al entrevistado y su contexto, por lo que no validan un requisito concreto.
+
+{\footnotesize
+\begin{longtable}{@{}L{0.16\textwidth}L{0.76\textwidth}@{}}
+\caption{Requisitos que valida cada pregunta del guion}\label{tab:correspondencia-guion}\\
+\toprule
+\textbf{Preguntas} & \textbf{Requisito que se valida o descubre}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Preguntas} & \textbf{Requisito que se valida o descubre}\\
+\midrule
+\endhead
+3 a 6 & RU-01 (registro en menos de un minuto) y nuevos requisitos sobre cambios y anulaciones\\
+7 a 9 & RS-01, RF-01 (envío en menos de 2 segundos) y RI-01 (impresora térmica)\\
+10 a 12 & RF-03 (pago no completado) y RI-02 (comprobantes del SRI)\\
+13 a 15 & RN-01 (reducción de mermas en 15 \%), RF-02 (30 días de historial) y RNF-05 (MAPE de 20 \%)\\
+16 a 20 & RNF-01 (95 \% en menos de 2 segundos con 50 usuarios), RNF-02 (roles), RNF-03 (99,5 \%), RNF-04 (capacitación de 30 minutos) y RCF-01 (LOPDP)\\
+21 a 23 & Requisitos y partes interesadas nuevos\\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection*{Protocolo de consentimiento informado}
+Antes de iniciar la entrevista, se lee al participante el siguiente texto y se le entrega para su firma:
+
+\begin{quote}
+\enquote{Nosotros, estudiantes de la Carrera de Software de la Universidad Técnica Estatal de Quevedo, realizamos una práctica académica de Ingeniería de Requisitos sobre un sistema de gestión para El Balcón Restaurant. Le pedimos participar en una entrevista de 30 a 40 minutos sobre cómo funciona la atención de pedidos. Su participación es voluntaria y puede negarse a responder cualquier pregunta o retirarse en cualquier momento sin consecuencia alguna.
+
+Con su autorización, la entrevista se grabará en audio únicamente para elaborar la transcripción o el resumen. La grabación y el documento firmado se guardarán en un espacio privado del grupo y no se publicarán. En el informe de la práctica solo aparecerá su rol, sin su nombre, o su nombre si usted lo autoriza. Sus datos se tratarán conforme a la Ley Orgánica de Protección de Datos Personales y se conservarán solo mientras dure la práctica. Puede solicitar la eliminación de la grabación escribiendo a \textbf{[por confirmar: correo institucional de contacto del grupo]}.}
+\end{quote}
+
+El documento firmado incluye el nombre completo del entrevistado, su rol, la fecha, la casilla de autorización de la grabación de audio y la firma~\cite{lopdp2021}. Si la entrevista se realiza en línea o por vía telefónica, se registra el consentimiento oral al inicio de la grabación y se conserva ese fragmento como evidencia en el espacio privado del grupo.
