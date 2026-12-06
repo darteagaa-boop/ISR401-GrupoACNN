@@ -3,7 +3,7 @@ La Tabla~\ref{tab:requisitos-pe02} presenta los requisitos candidatos del sistem
 
 Los requisitos se clasifican en cuatro clases. RF corresponde a los requisitos funcionales y NRF a los de calidad. R corresponde a las restricciones y D a los requisitos de dominio, es decir, a los que provienen de normas o reglas del negocio. La guía de la práctica no define las clases R y D, por lo que este es el significado que adopta el grupo.
 
-Los valores numéricos de los requisitos son metas propuestas por el equipo en GA-SUM-01, y la entrevista sirve para validarlos con el restaurante.
+El enunciado de RF-03 se ajustó respecto a GA-SUM-01, que hablaba de pago con tarjeta, porque El Balcón solo recibe pagos en efectivo y por transferencia. Los valores numéricos de los requisitos son metas propuestas por el equipo en GA-SUM-01, y la entrevista sirve para validarlos con el restaurante.
 
 {\footnotesize
 \begin{longtable}{@{}L{0.08\textwidth}L{0.51\textwidth}>{\centering\arraybackslash}p{0.07\textwidth}L{0.26\textwidth}@{}}
@@ -21,7 +21,7 @@ RS-01 & El personal de cocina necesita ver en una sola pantalla los pedidos pend
 RU-01 & Como mesero, necesito registrar el pedido de una mesa desde una tablet en menos de un minuto para atender a más clientes en hora pico. & RF & GA-SUM-01. Fuente: Mesero\\
 RF-01 & Cuando el mesero confirme un pedido, el sistema deberá enviarlo a la pantalla de cocina en menos de 2 segundos. & RF & GA-SUM-01. Fuente: Cocina\\
 RF-02 & Mientras exista un historial de ventas de al menos 30 días, el sistema deberá generar el pronóstico semanal de demanda por plato. & RF & GA-SUM-01. Fuente: Administración\\
-RF-03 & Si el pago con tarjeta es rechazado, entonces el sistema deberá mantener la cuenta abierta y notificar al cajero. & RF & GA-SUM-01. Fuente: Caja\\
+RF-03 & Si el pago por transferencia es rechazado, entonces el sistema deberá mantener la cuenta abierta y notificar al cajero. & RF & GA-SUM-01. Fuente: Caja. Enunciado ajustado a las formas de pago del restaurante\\
 RNF-01 & El 95 \% de las consultas de estado de pedidos deberá responder en menos de 2 segundos con 50 usuarios concurrentes. & NRF & GA-SUM-01. Fuente: Administración\\
 RNF-02 & El sistema deberá restringir el acceso a cada función según el rol del usuario (mesero, cocina, cajero, administrador) y exigir autenticación con contraseña. & NRF & GA-SUM-01. Fuente: Administración\\
 RNF-03 & El sistema deberá estar disponible al menos el 99,5 \% del horario de atención de El Balcón. & NRF & GA-SUM-01. Fuente: Administración\\
