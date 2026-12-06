@@ -1,2 +1,35 @@
 % Responsable: Chavarría Cuenca Tahiny Mel · Ronda 2
-\textit{Sección en elaboración.}
+\subsection{CU-02 Gestionar pedidos pendientes en cocina}
+\label{cu:tahiny-cocina}
+
+\textbf{Actor principal.} Jefe de cocina.
+
+\textbf{Requisitos relacionados.} RS-01, RF-01 y RNF-02 de GA-SUM-01. RF-01 establece cómo llegan a esta pantalla los pedidos confirmados en CU-01.
+
+\textbf{Objetivo.} Consultar en una sola pantalla los pedidos pendientes, atender primero los de mayor espera y actualizar su estado conforme avanza la preparación.
+
+\textbf{Precondiciones.} El jefe de cocina dispone de una cuenta habilitada con el rol de cocina. La pantalla de cocina puede acceder al sistema.
+
+\textbf{Disparador.} El jefe de cocina abre la vista de pedidos para organizar la preparación.
+
+\paragraph{Flujo principal}
+\begin{enumerate}
+  \item El sistema ejecuta CU-06 (Autenticarse) y verifica el permiso del rol de cocina para gestionar pedidos.
+  \item El sistema muestra en una sola pantalla los pedidos pendientes y su tiempo de espera, con el de mayor espera primero. La espera se cuenta desde la confirmación del pedido.
+  \item El jefe de cocina selecciona el pedido de mayor espera.
+  \item El sistema muestra el identificador del pedido, la mesa, los platos y sus cantidades.
+  \item El jefe de cocina indica que comenzó la preparación y el sistema guarda el estado \emph{En preparación}.
+  \item Cuando los platos están preparados, el jefe de cocina marca el pedido como \emph{Listo}.
+  \item El sistema guarda el estado \emph{Listo}, retira el pedido de la vista de pendientes y muestra la cola actualizada.
+\end{enumerate}
+
+\paragraph{Flujo alternativo A1. Cola vacía}
+En el paso 2, el sistema informa que no hay pedidos pendientes y mantiene abierta la vista. Cuando llega un pedido confirmado desde CU-01, el sistema actualiza la cola y el caso continúa en el paso 3.
+
+\paragraph{Excepciones}
+\begin{itemize}
+  \item \textbf{E1. Acceso denegado (paso 1).} Si fallan las credenciales o el rol carece del permiso, el sistema informa que el acceso fue denegado y termina el caso antes de mostrar la cola.
+  \item \textbf{E2. Actualización no confirmada (paso 5 o 7).} El sistema avisa que no pudo confirmar el cambio. Al recuperar la conexión, consulta el estado guardado y lo muestra antes de que el jefe de cocina vuelva a intentar la operación.
+\end{itemize}
+
+\textbf{Postcondiciones.} En el flujo exitoso, el pedido queda marcado como \emph{Listo} y los demás pendientes conservan su orden por tiempo de espera. Si el caso termina con la cola vacía o se deniega el acceso, los estados de los pedidos no cambian. Ante una actualización sin confirmar, el estado persistido determina si corresponde reintentar el cambio.
