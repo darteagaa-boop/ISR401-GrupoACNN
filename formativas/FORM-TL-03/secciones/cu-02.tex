@@ -6,30 +6,30 @@
 
 \textbf{Requisitos relacionados.} RS-01, RF-01 y RNF-02 de GA-SUM-01. RF-01 establece cómo llegan a esta pantalla los pedidos confirmados en CU-01.
 
-\textbf{Objetivo.} Consultar en una sola pantalla los pedidos pendientes, atender primero los de mayor espera y actualizar su estado conforme avanza la preparación.
+\textbf{Objetivo.} Consultar en una sola pantalla los pedidos pendientes y en preparación, atender primero los de mayor espera y actualizar su estado conforme avanza la preparación.
 
-\textbf{Precondiciones.} El jefe de cocina dispone de una cuenta habilitada con el rol de cocina. La pantalla de cocina puede acceder al sistema.
+\textbf{Precondiciones.} El jefe de cocina dispone de una cuenta de usuario registrada. La pantalla de cocina dispone de conexión al sistema.
 
 \textbf{Disparador.} El jefe de cocina abre la vista de pedidos para organizar la preparación.
 
 \paragraph{Flujo principal}
 \begin{enumerate}
-  \item El sistema ejecuta CU-06 (Autenticarse) y verifica el permiso del rol de cocina para gestionar pedidos.
-  \item El sistema muestra en una sola pantalla los pedidos pendientes y su tiempo de espera, con el de mayor espera primero. La espera se cuenta desde la confirmación del pedido.
-  \item El jefe de cocina selecciona el pedido de mayor espera.
+  \item El sistema ejecuta CU-06 (Autenticarse) y verifica que el rol de cocina tenga permiso para gestionar pedidos.
+  \item El sistema muestra en una sola pantalla los pedidos pendientes y en preparación, cada uno con su estado y su tiempo de espera, con el de mayor espera primero. La espera se cuenta desde la confirmación del pedido y la cola se actualiza cuando llegan nuevos pedidos.
+  \item El jefe de cocina selecciona un pedido, normalmente el de mayor espera.
   \item El sistema muestra el identificador del pedido, la mesa, los platos y sus cantidades.
-  \item El jefe de cocina indica que comenzó la preparación y el sistema guarda el estado \emph{En preparación}.
+  \item El jefe de cocina indica que comenzó la preparación. El sistema guarda el estado \emph{En preparación} y mantiene el pedido en la cola con ese estado.
   \item Cuando los platos están preparados, el jefe de cocina marca el pedido como \emph{Listo}.
-  \item El sistema guarda el estado \emph{Listo}, retira el pedido de la vista de pendientes y muestra la cola actualizada.
+  \item El sistema guarda el estado \emph{Listo}, retira el pedido de la cola y muestra la cola actualizada.
 \end{enumerate}
 
 \paragraph{Flujo alternativo A1. Cola vacía}
-En el paso 2, el sistema informa que no hay pedidos pendientes y mantiene abierta la vista. Cuando llega un pedido confirmado desde CU-01, el sistema actualiza la cola y el caso continúa en el paso 3.
+En el paso 2, si no hay pedidos pendientes ni en preparación, el sistema informa que la cola está vacía y mantiene abierta la vista. Cuando llega un pedido confirmado desde CU-01, el sistema lo agrega a la cola y el caso continúa en el paso 3.
 
 \paragraph{Excepciones}
 \begin{itemize}
-  \item \textbf{E1. Acceso denegado (paso 1).} Si fallan las credenciales o el rol carece del permiso, el sistema informa que el acceso fue denegado y termina el caso antes de mostrar la cola.
-  \item \textbf{E2. Actualización no confirmada (paso 5 o 7).} El sistema avisa que no pudo confirmar el cambio. Al recuperar la conexión, consulta el estado guardado y lo muestra antes de que el jefe de cocina vuelva a intentar la operación.
+  \item \textbf{E1. Acceso denegado (paso 1).} Si las credenciales son incorrectas o el rol carece del permiso, el sistema informa que el acceso fue denegado y termina el caso antes de mostrar la cola.
+  \item \textbf{E2. Actualización no confirmada (pasos 5 y 7).} Si el sistema no logra confirmar el guardado del estado, avisa al jefe de cocina que el cambio no fue confirmado. Al recuperar la conexión, consulta el estado guardado y lo muestra antes de que el jefe de cocina decida si repite la operación.
 \end{itemize}
 
-\textbf{Postcondiciones.} En el flujo exitoso, el pedido queda marcado como \emph{Listo} y los demás pendientes conservan su orden por tiempo de espera. Si el caso termina con la cola vacía o se deniega el acceso, los estados de los pedidos no cambian. Ante una actualización sin confirmar, el estado persistido determina si corresponde reintentar el cambio.
+\textbf{Postcondiciones.} En el flujo exitoso, el pedido queda marcado como \emph{Listo} y los demás pedidos conservan su orden por tiempo de espera. Si el jefe de cocina cierra la vista con la cola vacía o se deniega el acceso, los estados de los pedidos no cambian. En E2, el pedido conserva el último estado confirmado por el sistema.
