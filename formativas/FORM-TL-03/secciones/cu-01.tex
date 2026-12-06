@@ -4,33 +4,40 @@
 
 \textbf{Actor principal.} Mesero.
 
+\textbf{Actor secundario.} Cocina (mediante la pantalla de cocina).
+
 \textbf{Requisitos relacionados.} RU-01, RF-01 y RNF-02 de GA-SUM-01.
 
-\textbf{Objetivo.} Registrar desde una tablet el pedido de una mesa en menos de un minuto y mostrarlo en la pantalla de cocina en menos de dos segundos desde su confirmación.
+\textbf{Objetivo.} Registrar desde una tablet el pedido de una mesa en menos de un minuto, contado desde la selección de la mesa hasta la confirmación del pedido, y mostrarlo en la pantalla de cocina en menos de dos segundos desde su confirmación.
 
-\textbf{Precondiciones.} El mesero dispone de una tablet con acceso al sistema y de una cuenta habilitada con el rol de mesero. La mesa está registrada en el sistema.
+\textbf{Precondiciones.} El mesero dispone de una tablet con conexión al sistema y de una cuenta de usuario registrada. La mesa está registrada en el sistema.
 
 \textbf{Disparador.} El mesero abre el registro de pedidos para ingresar lo solicitado por una mesa.
 
 \paragraph{Flujo principal}
 \begin{enumerate}
-  \item El sistema ejecuta CU-06 (Autenticarse) y verifica el permiso del rol de mesero para registrar pedidos.
-  \item El mesero selecciona la mesa desde la tablet.
-  \item El sistema muestra la mesa seleccionada y los platos que se pueden añadir al pedido.
-  \item El mesero añade los platos e indica sus cantidades.
-  \item El sistema presenta el resumen con la mesa, los platos y sus cantidades.
+  \item El sistema ejecuta CU-06 (Autenticarse) y verifica que el rol del mesero tenga permiso para registrar pedidos.
+  \item El mesero selecciona la mesa.
+  \item El sistema muestra la mesa seleccionada y los platos disponibles.
+  \item El mesero añade al menos un plato e indica la cantidad de cada uno.
+  \item El sistema presenta el resumen del pedido con la mesa, los platos y sus cantidades.
   \item El mesero revisa el resumen y confirma el pedido.
-  \item El sistema guarda el pedido con un identificador y lo muestra como pendiente en la pantalla de cocina en menos de dos segundos desde la confirmación.
+  \item El sistema guarda el pedido con un identificador, lo envía a cocina y lo muestra como pendiente en la pantalla de cocina en menos de dos segundos desde la confirmación.
   \item El sistema informa al mesero que el pedido quedó registrado y enviado a cocina.
 \end{enumerate}
 
-\paragraph{Flujo alternativo A1. Corrección antes de confirmar}
-En el paso 6, el mesero detecta una diferencia con lo solicitado por la mesa. Corrige los platos o las cantidades y vuelve al paso 5 para revisar el resumen actualizado.
+\paragraph{Flujos alternativos}
+\begin{itemize}
+  \item \textbf{A1. Corrección antes de confirmar (paso 6).} El mesero detecta una diferencia con lo solicitado por la mesa y decide corregir el pedido. Vuelve al paso 4, modifica los platos o las cantidades, y el sistema presenta el resumen actualizado (paso 5).
+  \item \textbf{A2. Cancelación del pedido (pasos 4 a 6).} El mesero cancela el pedido. El sistema descarta lo ingresado sin guardarlo y termina el caso.
+\end{itemize}
 
 \paragraph{Excepciones}
 \begin{itemize}
-  \item \textbf{E1. Acceso denegado (paso 1).} Si fallan las credenciales o el rol carece del permiso, el sistema informa que el acceso fue denegado y termina el caso antes de registrar un pedido.
-  \item \textbf{E2. Pedido no visible en cocina dentro del plazo (paso 7).} Si el sistema guardó el pedido y vence el plazo de dos segundos sin confirmar su visualización, informa al mesero que el pedido está registrado y que su entrega a cocina está por confirmar. Una retransmisión conserva el identificador para evitar una segunda comanda.
+  \item \textbf{E1. Acceso denegado (paso 1).} Si las credenciales son incorrectas o el rol carece del permiso, el sistema informa que el acceso fue denegado y termina el caso antes de registrar un pedido.
+  \item \textbf{E2. Pedido no visible en cocina dentro del plazo (paso 7).} Si el sistema guardó el pedido, pero la pantalla de cocina no lo muestra transcurridos dos segundos desde la confirmación, el sistema sustituye el paso 8 por un aviso al mesero: el pedido está registrado y su entrega a cocina está por confirmar. El sistema reintenta el envío con el mismo identificador, de modo que no se genera una comanda duplicada, y notifica al mesero cuando la cocina ya lo muestra.
+  \item \textbf{E3. Pedido sin platos (paso 6).} Si el mesero intenta confirmar sin haber añadido ningún plato, el sistema no permite la confirmación, informa que el pedido debe incluir al menos un plato y vuelve al paso 4.
+  \item \textbf{E4. Fallo al guardar el pedido (paso 7).} Si el sistema no logra guardar el pedido, informa al mesero que no quedó registrado y conserva el resumen en pantalla para que pueda reintentar la confirmación.
 \end{itemize}
 
-\textbf{Postcondiciones.} En el flujo exitoso, el pedido queda asociado a la mesa y visible en cocina como pendiente. En E1, el caso termina sin crear un pedido. En E2, se conserva el pedido registrado con la entrega a cocina por confirmar.
+\textbf{Postcondiciones.} En el flujo exitoso, el pedido queda asociado a la mesa y visible en cocina como pendiente. En A2, E1 y E4, el caso termina sin crear un pedido. En E2, se conserva el pedido registrado con la entrega a cocina por confirmar hasta que la cocina lo muestre.
